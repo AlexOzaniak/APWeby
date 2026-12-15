@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="sk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Stránka nebola nájdená | A&P Weby</title>
+    <meta name="robots" content="noindex, follow">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        alabaster: '#FAF9F6',
+                        obsidian: '#0B0B0D',
+                        terracotta: '#E85A3C',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-secondary: #F2F0EB;
+            --text-primary: #111111;
+            --text-secondary: #5C5B57;
+            --border-subtle: rgba(17, 17, 17, 0.08);
+        }
+
+        html.dark {
+            --bg-primary: #0B0B0D;
+            --bg-secondary: #131316;
+            --text-primary: #F7F6F2;
+            --text-secondary: #989792;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes waveHand {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(16deg); }
+            40% { transform: rotate(-10deg); }
+            60% { transform: rotate(12deg); }
+            80% { transform: rotate(-4deg); }
+        }
+
+        .cta-pill:hover .hand-icon {
+            animation: waveHand 0.9s ease-in-out;
+            transform-origin: 70% 70%;
+        }
+
+        .subtle-grid {
+            background-image: radial-gradient(rgba(17, 17, 17, 0.07) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        html.dark .subtle-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#E85A3C]/20 selection:text-[#111111] dark:selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#FAF9F6]/85 dark:bg-[#0B0B0D]/85 border-b border-black/[0.04] dark:border-white/[0.05] transition-colors">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-10 h-20 flex items-center justify-between">
+
+            <a href="index.html" class="text-[22px] sm:text-[24px] font-bold tracking-[-0.04em] text-[#111111] dark:text-[#F7F6F2] flex items-center">
+                A&P Weby
+            </a>
+
+            <div class="flex items-center gap-5 sm:gap-8">
+                <nav class="hidden md:flex items-center gap-7 text-[14px] font-medium text-[#111111]/80 dark:text-zinc-300" aria-label="Hlavná navigácia">
+                    <a href="index.html#projekty" class="hover:text-[#111111] dark:hover:text-white transition-colors">Projekty</a>
+                    <a href="index.html#sluzby" class="hover:text-[#111111] dark:hover:text-white transition-colors">Služby</a>
+                    <a href="index.html#kontakt" class="hover:text-[#111111] dark:hover:text-white transition-colors">Kontakt</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5">
+                    <a href="index.html#kontakt"
+                       class="cta-pill inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#F1EFEA] dark:bg-[#1A1A1F] hover:bg-[#E7E4DD] dark:hover:bg-[#24242B] text-[#111111] dark:text-zinc-100 text-[13.5px] font-medium transition-all">
+                        <span>Napíšte nám</span>
+                        <span class="w-7 h-7 rounded-full bg-[#E85A3C] text-white flex items-center justify-center shadow-xs">
+                            <svg class="hand-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+                                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+                                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+                                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+                            </svg>
+                        </span>
+                    </a>
+
+                    <button type="button"
+                            id="themeToggleBtn"
+                            onclick="toggleTheme()"
+                            aria-label="Prepnúť svetlý alebo tmavý režim"
+                            class="w-10 h-10 rounded-full bg-[#F1EFEA] dark:bg-[#1A1A1F] hover:bg-[#E7E4DD] dark:hover:bg-[#24242B] text-[#111111] dark:text-zinc-200 flex items-center justify-center transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2"/><path d="M12 20v2"/>
+                            <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+                            <path d="M2 12h2"/><path d="M20 12h2"/>
+                            <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                        </svg>
+                        <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main 404 Content -->
+    <main class="flex-1 flex items-center justify-center px-5 sm:px-10 py-14 sm:py-20">
+        <div class="w-full max-w-[1380px] mx-auto">
+            <div class="relative rounded-[28px] bg-[#F2F0EB]/80 dark:bg-[#131316] border border-black/[0.06] dark:border-white/[0.08] px-6 py-14 sm:px-14 sm:py-20 lg:px-20 lg:py-24 overflow-hidden">
+
+                <!-- Subtle Architectural Dot Grid -->
+                <div class="subtle-grid absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true"></div>
+
+                <div class="relative z-10 max-w-2xl">
+                    <!-- Status Pill -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#1A1A1F] border border-black/[0.06] dark:border-white/[0.08] text-[12px] font-mono text-[#5C5B57] dark:text-zinc-400 mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#E85A3C]"></span>
+                        <span>CHYBA 404 · STRÁNKA NENÁJDENÁ</span>
+                    </div>
+
+                    <!-- Oversized Minimalist 404 Display -->
+                    <div class="flex items-baseline gap-3 select-none">
+                        <span class="text-[84px] sm:text-[128px] lg:text-[152px] font-bold tracking-[-0.06em] leading-none text-[#111111] dark:text-[#F7F6F2]">
+                            404
+                        </span>
+                        <span class="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-[#E85A3C] mb-2"></span>
+                    </div>
+
+                    <!-- Headline & Explanation -->
+                    <h1 class="mt-5 text-[26px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.12] text-[#111111] dark:text-[#F7F6F2]">
+                        Táto stránka neexistuje alebo bola presunutá.
+                    </h1>
+
+                    <p class="mt-3.5 text-[15px] sm:text-[16.5px] leading-relaxed text-[#5C5B57] dark:text-zinc-400 max-w-lg">
+                        Odkaz, ktorý ste otvorili, môže byť neaktuálny alebo ste zadali nesprávnu adresu. Vráťte sa na hlavnú stránku alebo si pozrite naše realizácie.
+                    </p>
+
+                    <!-- Primary & Secondary Actions -->
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <a href="index.html"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] text-[14px] font-semibold hover:opacity-90 transition-all active:scale-95">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m12 19-7-7 7-7"/>
+                                <path d="M19 12H5"/>
+                            </svg>
+                            <span>Späť na úvod</span>
+                        </a>
+
+                        <a href="index.html#projekty"
+                           class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white dark:bg-[#1E1E24] border border-black/10 dark:border-white/10 text-[#111111] dark:text-zinc-200 text-[14px] font-medium hover:bg-[#FAF9F6] dark:hover:bg-[#26262E] transition-all">
+                            <span>Pozrieť projekty</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                    <!-- Requested Path Hint -->
+                    <div class="mt-10 pt-6 border-t border-black/[0.07] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-[12.5px] font-mono text-[#5C5B57] dark:text-zinc-500">
+                        <span id="requestedPath">Cesta: /neznama-stranka</span>
+                        <a href="mailto:kontakt.apweby@gmail.com" class="hover:text-[#111111] dark:hover:text-zinc-300 transition-colors">
+                            Nahlásiť nefunkčný odkaz →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-black/[0.06] dark:border-white/[0.07]">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#5C5B57] dark:text-zinc-400">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-[#111111] dark:text-[#F7F6F2]">A&P Weby</span>
+                <span>·</span>
+                <span>Tvorba moderných webstránok na mieru</span>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <a href="mailto:kontakt.apweby@gmail.com" class="hover:text-[#111111] dark:hover:text-white transition-colors">
+                    kontakt.apweby@gmail.com
+                </a>
+                <span>© 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // Display current invalid URL path in the subtle footer bar
+        const pathEl = document.getElementById('requestedPath');
+        if (pathEl && window.location.pathname) {
+            pathEl.textContent = 'Cesta: ' + window.location.pathname;
+        }
+    </script>
+</body>
+</html>
