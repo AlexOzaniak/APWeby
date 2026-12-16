@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='25' letter-spacing='-1'%3EA%26amp;P%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="preview.jpg">
 
-    <!-- Open Graph / Link Preview (Messenger, WhatsApp, Instagram, Discord, LinkedIn) -->
+    <!-- Open Graph / Link Preview -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="A&P Weby">
     <meta property="og:title" content="A&P Weby — Tvorba moderných webstránok na mieru">
@@ -28,7 +28,7 @@
     <meta name="twitter:description" content="Navrhujeme vizuálne čisté, rýchle a prehľadné webstránky, ktoré prirodzene prezentujú vašu značku a premieňajú návštevníkov na klientov.">
     <meta name="twitter:image" content="preview.jpg">
 
-    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono (Non-blocking + system fallback safe) -->
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
@@ -37,7 +37,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     </noscript>
 
-    <!-- Tailwind CSS (Najprv skript, potom config, aby fungoval darkMode: 'class') -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17" onerror="this.onerror=null;this.src='https://unpkg.com/tailwindcss-cdn@3.4.10/tailwindcss.js'"></script>
     <script>
         tailwind.config = {
@@ -84,7 +84,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Fallback poistka, ak by zlyhalo načítanie Tailwind CDN */
         html:not(.dark) h1,
         html:not(.dark) h2,
         html:not(.dark) h3 {
@@ -98,7 +97,6 @@
 
         /* 3D Cylindrical Panoramic Carousel Stage */
         .carousel-viewport {
-            perspective: 1700px;
             overflow-x: auto;
             overflow-y: visible;
             scrollbar-width: none;
@@ -120,7 +118,6 @@
             align-items: center;
             gap: clamp(1.25rem, 2.6vw, 2.4rem);
             padding: 1.75rem max(1.5rem, calc(50vw - 275px)) 2.75rem;
-            transform-style: preserve-3d;
         }
 
         @media (max-width: 640px) {
@@ -135,7 +132,6 @@
             aspect-ratio: 16 / 10.6;
             border-radius: 24px;
             position: relative;
-            transform-style: preserve-3d;
             will-change: transform;
             transition: box-shadow 0.4s ease;
             box-shadow:
@@ -143,7 +139,6 @@
                 0 6px 18px -4px rgba(17, 17, 17, 0.06);
         }
 
-        /* Subtle floor shadow/reflection beneath each 3D card */
         .showcase-card-3d::after {
             content: '';
             position: absolute;
@@ -267,7 +262,6 @@
             <div class="max-w-[1380px] mx-auto px-5 sm:px-10 mb-7 sm:mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="max-w-2xl">
                     <div class="flex flex-wrap items-center gap-2.5 mb-4">
-                      
                         <button type="button"
                                 onclick="copyEmailAddress('heroEmailBadge')"
                                 id="heroEmailBadge"
@@ -319,8 +313,9 @@
                                 <a href="https://alexozaniak.github.io/RealEstate/"
                                    target="_blank"
                                    rel="noopener noreferrer"
+                                   draggable="false"
                                    aria-label="Otvoriť Velen Residences"
-                                   class="block w-full h-full">
+                                   class="block w-full h-full cursor-pointer">
                                     <img src="velen_residence.jpg"
                                          alt="Velen Residences — náhľad webstránky"
                                          draggable="false"
@@ -329,7 +324,7 @@
                                 <button type="button"
                                         onclick="openLightbox('velen_residence.jpg', 'Velen Residences', 'Reality & Architektúra', 'https://alexozaniak.github.io/RealEstate/')"
                                         aria-label="Zväčšiť náhľad Velen Residences"
-                                        class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-xs hover:bg-black cursor-pointer">
+                                        class="z-20 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-xs hover:bg-black cursor-pointer">
                                     Náhľad ⤢
                                 </button>
                             </div>
@@ -346,7 +341,8 @@
                                 <a href="https://alexozaniak.github.io/RealEstate/"
                                    target="_blank"
                                    rel="noopener noreferrer"
-                                   class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] hover:opacity-90 text-[12px] font-semibold transition-transform active:scale-95">
+                                   draggable="false"
+                                   class="open-web-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] hover:opacity-90 text-[12px] font-semibold transition-transform active:scale-95 cursor-pointer">
                                     <span>Otvoriť web</span>
                                     <span aria-hidden="true">↗</span>
                                 </a>
@@ -361,8 +357,9 @@
                                 <a href="https://alexozaniak.github.io/Ms-Salon/"
                                    target="_blank"
                                    rel="noopener noreferrer"
+                                   draggable="false"
                                    aria-label="Otvoriť Kozmetický salón MS"
-                                   class="block w-full h-full">
+                                   class="block w-full h-full cursor-pointer">
                                     <img src="salon_ms.jpg"
                                          alt="Kozmetický salón MS — náhľad webstránky"
                                          draggable="false"
@@ -371,7 +368,7 @@
                                 <button type="button"
                                         onclick="openLightbox('salon_ms.jpg', 'Kozmetický salón MS', 'Krása & Starostlivosť', 'https://alexozaniak.github.io/Ms-Salon/')"
                                         aria-label="Zväčšiť náhľad Kozmetický salón MS"
-                                        class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-xs hover:bg-black cursor-pointer">
+                                        class="z-20 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-xs hover:bg-black cursor-pointer">
                                     Náhľad ⤢
                                 </button>
                             </div>
@@ -388,7 +385,8 @@
                                 <a href="https://alexozaniak.github.io/Ms-Salon/"
                                    target="_blank"
                                    rel="noopener noreferrer"
-                                   class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] hover:opacity-90 text-[12px] font-semibold transition-transform active:scale-95">
+                                   draggable="false"
+                                   class="open-web-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] hover:opacity-90 text-[12px] font-semibold transition-transform active:scale-95 cursor-pointer">
                                     <span>Otvoriť web</span>
                                     <span aria-hidden="true">↗</span>
                                 </a>
@@ -403,8 +401,9 @@
                                 <a href="https://alexozaniak.github.io/NaramkyWeb/"
                                    target="_blank"
                                    rel="noopener noreferrer"
+                                   draggable="false"
                                    aria-label="Otvoriť Náramky s vlastným príbehom"
-                                   class="block w-full h-full">
+                                   class="block w-full h-full cursor-pointer">
                                     <img src="naramky.jpg"
                                          alt="Náramky s vlastným príbehom — náhľad webstránky"
                                          draggable="false"
@@ -413,7 +412,7 @@
                                 <button type="button"
                                         onclick="openLightbox('naramky.jpg', 'Náramky s vlastným príbehom', 'E-shop & Ručná výroba', 'https://alexozaniak.github.io/NaramkyWeb/')"
                                         aria-label="Zväčšiť náhľad Náramky s vlastným príbehom"
-                                        class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-xs hover:bg-black cursor-pointer">
+                                        class="z-20 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-xs hover:bg-black cursor-pointer">
                                     Náhľad ⤢
                                 </button>
                             </div>
@@ -430,7 +429,8 @@
                                 <a href="https://alexozaniak.github.io/NaramkyWeb/"
                                    target="_blank"
                                    rel="noopener noreferrer"
-                                   class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] hover:opacity-90 text-[12px] font-semibold transition-transform active:scale-95">
+                                   draggable="false"
+                                   class="open-web-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] hover:opacity-90 text-[12px] font-semibold transition-transform active:scale-95 cursor-pointer">
                                     <span>Otvoriť web</span>
                                     <span aria-hidden="true">↗</span>
                                 </a>
@@ -445,8 +445,9 @@
                                 <a href="https://alexozaniak.github.io/nailsPortfolio/"
                                    target="_blank"
                                    rel="noopener noreferrer"
+                                   draggable="false"
                                    aria-label="Otvoriť MONA — Nechtový ateliér"
-                                   class="block w-full h-full">
+                                   class="block w-full h-full cursor-pointer">
                                     <img src="nails.jpg"
                                          alt="MONA — Nechtový ateliér — náhľad webstránky"
                                          draggable="false"
@@ -455,7 +456,7 @@
                                 <button type="button"
                                         onclick="openLightbox('nails.jpg', 'MONA — Nechtový ateliér', 'Štúdio & Rezervácie', 'https://alexozaniak.github.io/nailsPortfolio/')"
                                         aria-label="Zväčšiť náhľad MONA — Nechtový ateliér"
-                                        class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-xs hover:bg-black cursor-pointer">
+                                        class="z-20 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-xs hover:bg-black cursor-pointer">
                                     Náhľad ⤢
                                 </button>
                             </div>
@@ -472,7 +473,8 @@
                                 <a href="https://alexozaniak.github.io/nailsPortfolio/"
                                    target="_blank"
                                    rel="noopener noreferrer"
-                                   class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] hover:opacity-90 text-[12px] font-semibold transition-transform active:scale-95">
+                                   draggable="false"
+                                   class="open-web-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#F7F6F2] text-white dark:text-[#111111] hover:opacity-90 text-[12px] font-semibold transition-transform active:scale-95 cursor-pointer">
                                     <span>Otvoriť web</span>
                                     <span aria-hidden="true">↗</span>
                                 </a>
@@ -899,7 +901,7 @@
                 const translateY = Math.abs(clamped) * 10;
                 const scale = 1 - Math.abs(clamped) * 0.045;
 
-                card.style.transform = `translate3d(0, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+                card.style.transform = `perspective(1700px) translate3d(0, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
             });
 
             if (activeSlideCounter) {
@@ -936,8 +938,12 @@
         let scrollLeftStart = 0;
         let hasDragged = false;
 
+        viewport.addEventListener('dragstart', (e) => {
+            e.preventDefault();
+        });
+
         viewport.addEventListener('mousedown', (e) => {
-            if (e.target.closest('button')) return;
+            if (e.button !== 0 || e.target.closest('.open-web-btn, button')) return;
             isDown = true;
             hasDragged = false;
             viewport.classList.add('is-dragging');
@@ -948,6 +954,7 @@
         window.addEventListener('mouseup', () => {
             isDown = false;
             viewport.classList.remove('is-dragging');
+            setTimeout(() => { hasDragged = false; }, 0);
         });
 
         viewport.addEventListener('mousemove', (e) => {
@@ -955,7 +962,7 @@
             e.preventDefault();
             const x = e.pageX - viewport.offsetLeft;
             const walk = (x - startX) * 1.45;
-            if (Math.abs(walk) > 6) hasDragged = true;
+            if (Math.abs(walk) > 8) hasDragged = true;
             viewport.scrollLeft = scrollLeftStart - walk;
         });
 
